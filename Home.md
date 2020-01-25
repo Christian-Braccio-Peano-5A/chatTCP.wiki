@@ -1,0 +1,27 @@
+# **Sviluppo del programma che permette di avere una chat usando il protocollo TCP (Transmission Control Protocol)**
+
+***
+
+## **_Da quante classi è composto?_**
+Il seguente programma è assemblato da 2 classi master per un totale di 5 sotto classi:
+  
+[MASTER]ClientTCP
+                 
+                     [SOTTOCLASSE]ClientTesto.java
+                  
+                     [SOTTOCLASSE]Listener.java
+  
+[MASTER]ServerTCP
+                 
+                     [SOTTOCLASSE]MessageManager.java
+                  
+                     [SOTTOCLASSE]ServerTCP.java
+                  
+                     [SOTTOCLASSE]socketWorker.java
+## **_Qual è lo scopo delle classi?_**
+**CLIENT**: Il client deve sapere l'indirizzo ip del server a cui si è collegato e il numero della porta nella quale deve comunicare. Successivamente, per iniziare la comunicazione con il server, è necessario creare un Socket. 
+> Ma cosa significa creare/dichiarare un Socket in Java? Basti pensare al programma che si vuole utilizzare (nel mio caso ho usato il linguaggio di programmazione "Java" offerto dall'IDE "NetBeans"). Ogni programma, quando gli viene dato l'apposito comando per la creazione di un Socket, andrà a "richiedere" un Socket direttamente al nostro sistema operativo.
+
+In questo Socket dovranno essere immessi due dati importanti, l'indirizzo di ip del server e la porta dichiarati precedentemente. Infine bisognerà sfruttare i _flussi_ per rendere possibile la comunicazione
+> Per capire meglio cosa sono e a cosa servono i flussi prenderò come esempio un nastro trasportatore, proprio come quello presente nei supermercati per trasportare i tuoi acquisti direttamente alla cassiera. Immaginiamo questo nastro trasportare, e immaginiamo anche che ci siano delle persone, ai suoi lati, che hanno l'incarico di aggiungere qualcosa ad ogni "pezzo" che passa sul nastro (come una catena di montaggio). Adesso convertiamo questo esempio astratto nell'esempio pratico… Il nastro sarebbe il nostro "canale di comunicazione" al quale dovremo connetterci. Mentre le persone presenti ai lati del nastro sarebbero i programmi o sotto-programmi che man mano che passano i pezzi, ovvero le informazione di Input/Output, gli aggiungono informazioni. Come si è già intuito, tutto questo processo non funzionerebbe se non fosse collegato ad un dispositivo fisico del sistema. I flussi, anche detti "stream", possono sia leggere da un canale di comunicazione (Input) che scriverci (Output), rispettivamente, "InputStream" e "OutputStream". Una loro caratteristica importante è che possono lavorare su dati di tipo "byte", quindi se si vuole trasferire un qualsiasi dato sarà necessario "convertirlo" appunto in byte (un dato può essere semplice testo, oppure un'immagine o un suono…).
+
