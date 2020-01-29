@@ -19,7 +19,7 @@ Il seguente programma è assemblato da 2 classi master per un totale di 5 sotto 
                   
                      [SOTTOCLASSE]socketWorker.java
 ## **_Qual è lo scopo delle classi?_**
-**CLIENT**: Il client deve sapere l'indirizzo ip del server a cui si è collegato e il numero della porta nella quale deve comunicare. Successivamente, per iniziare la comunicazione con il server, è necessario creare un Socket. 
+**CLIENT**: Il client deve sapere l'indirizzo ip del server a cui si è collegato e il numero della porta nella quale deve comunicare. Successivamente, per iniziare la comunicazione con il server, è necessario creare un Socket dedicato al client. 
 > Ma cosa significa creare/dichiarare un Socket in Java? Basti pensare al programma che si vuole utilizzare (nel mio caso ho usato il linguaggio di programmazione "Java" offerto dall'IDE "NetBeans"). Ogni programma, quando gli viene dato l'apposito comando per la creazione di un Socket, andrà a "richiedere" un Socket direttamente al nostro sistema operativo.
 
 In questo Socket dovranno essere immessi due dati importanti, l'indirizzo di ip del server e la porta dichiarati precedentemente. Dopodiché bisognerà sfruttare i _flussi_ per rendere possibile la comunicazione.
