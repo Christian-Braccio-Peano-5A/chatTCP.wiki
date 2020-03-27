@@ -42,5 +42,24 @@ L'utilizzo dei SocketWorker è cruciale. Il motivo della loro importanza sta nel
 6. Creare la connessione al SocketServer sfruttando le classi "PrintWriter" (invio di un testo ad un writer o un OutputStream) e "OutputStream" (il quale riceve i dati sotto forma di byte per poi spedirli in un flusso)
 7. Dichiarare l'input dell'utente
 8. Visualizza il prompt
+## Listener:
+1. Dichiarare una socket dedicata al client
+2. Creare il costruttore per la socket
+3. Dichiarare un buffer in grado di leggere i dati in entrata verso il client
+4. Creare un ciclo che permetta di scrivere verso il server
+5. Chiudere la connessione
+## ServerTCP:
+1. Dichiarare il numero di porta alla quale devono connettersi tutti i client per potersi collegare
+2. Creare un ciclo che permetta, ad ogni client collegato, di avere un thread (SocketWorker) che permetta al server di avviare una comunicazione con più client contemporaneamente
+3. Chiudere la connessione
+## SocketWorker:
+1. Dichiarare il socket del client, il printwriter out (flusso d'uscita), l'array messagemanager e creare il costruttore del socket worker per inizializzare le variabili
+2. Creare la funzione da lanciare ogni volta che viene creato un nuovo thread
+## MessageManager:
+1. Dichiaro la stringa "messaggio" (da dedicare all'ultimo messaggio ricevuto da un client)
+2. Dichiaro la lista dei workers che vengono creati (usando un ArrayList)
+3. Creare la funzione che mi permette di aggiungere un client alla lista
+4. Creare la funzione che mi permetta di rimuovere un client dalla lista
+5. Creo la funzione "synchronized" che sincronizza tutti i messaggi inviati simultaneamente di modo da non ricevere conflitti
 
 
